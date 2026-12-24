@@ -1,121 +1,122 @@
-# Noir Portfolio by KVLAR with Swarm Rebuild
- 
-A dark, editorial portfolio website with a red accent. When the page opens, a swarm of animated cursors draws Figma-style selection boxes around every block and builds the whole page while it scrolls down by itself.
- 
-Built with plain HTML, CSS and JavaScript. No framework and no build step.
- 
+# Ojas Sharma — Portfolio (`OJAS.exe`)
+
+A dark editorial personal portfolio for **Ojas Sharma** — Computer Science & Engineering student at Chitkara University and full-stack developer. Built with plain HTML, CSS, and JavaScript (no framework and no build step), featuring a red-duotone portrait, an interactive **Swarm Rebuild** intro animation, an architectural flagship breakdown for **Splitr**, a live-linked **Project Matrix**, and an interactive particle contact section.
+
+## Live Projects Featured
+
+- **Flagship — Splitr:** AI-powered expense sharing & management platform (`React`, `Convex`, `Clerk`, `Inngest`, `Grok AI`) — [Live Demo](https://splitr-iota-one.vercel.app/)
+- **Planova:** AI-powered task management & team collaboration SaaS with 3-service architecture (`React 19`, `Express 5`, `Socket.io`, `MongoDB`, `FastAPI`, `Groq AI`) — [Live Demo](https://planova-orpin.vercel.app/login) · [Source](https://github.com/Preadtor-OJAS/Planova)
+- **Nexora:** Full-stack multi-vendor e-commerce platform with real-time sync, RBAC, and IDOR mitigation (`React`, `Convex`, `Clerk`) — [Live Demo](https://nexora-eight-theta.vercel.app/)
+- **LifeOS:** AI-powered voice personal assistant built for a hackathon (`React`, `Node.js`, `Express.js`, `MongoDB`, `Gemini AI`) — [Live Demo](https://lifeos-nru2.onrender.com/)
+
 ## Features
- 
-- **Agent build intro.** Ten cursors with spring physics fly in, drag selection boxes over each block, and reveal its content (glitch title, text wipe, grayscale-to-red photo).
-- **Auto-scroll tour.** The page pauses on the header first, then drifts down at a steady speed while the cursors build whatever enters the screen. It returns to the top when everything is built.
-- **Status bar.** Shows agent count, a layer counter that climbs to 252, and the current mode, with **Skip** and **Replay** buttons.
-- **Outlined hero title.** The giant "PORTFOLIO" text fits itself to the column width, whatever font is loaded.
-- **Interactive flagship section.** Click a layer tab to read its details.
-- **Project matrix.** Project cards are generated from a single config object.
-- **Particle contact section.** A canvas of particles reacts to the pointer.
+
+- **Agent build intro.** Animated cursors with spring physics fly in, drag selection boxes over each block, and reveal its content (glitch title, text wipe, grayscale-to-red portrait).
+- **Auto-scroll tour.** Pauses on the hero first, drifts down smoothly while cursors build each section entering view, and returns to the top when complete.
+- **Status bar.** Shows agent count, layer counter (up to 252), and current mode, with **Skip** and **Replay** controls.
+- **Outlined hero title.** The giant `PORTFOLIO` headline auto-scales to fit the column width regardless of font load state.
+- **Interactive flagship showcase.** Tabbed architectural layers (`L1`–`L5`) detailing Splitr's frontend, serverless backend, AI automation, authentication, and background jobs.
+- **Data-driven project matrix.** Symmetrical 3×2 grid with **Live Demo →** buttons generated from a single `CONFIG` object.
+- **Particle contact section.** Canvas 2D particles react dynamically to pointer movement, paired with one-click email copy.
 - **Smooth wheel scrolling** with [Lenis](https://github.com/darkroomengineering/lenis).
-- **Responsive.** Works on desktop and phones.
-- **Reduced motion.** Visitors who ask for reduced motion see the finished page without the tour.
- 
-## Tech stack
- 
+- **Responsive & accessible.** Adapts cleanly across desktop, tablet, and mobile, and respects `prefers-reduced-motion`.
+
+## Tech Stack
+
 | Area | Tools |
 | --- | --- |
-| Markup and styles | HTML5, CSS3 (custom properties, grid, flexbox) |
+| Markup & Styles | HTML5, CSS3 (custom properties, CSS Grid, Flexbox) |
 | Logic | Vanilla JavaScript (ES2020) |
-| Smooth scrolling | Lenis 1.1.20 (loaded from jsDelivr) |
+| Smooth Scrolling | Lenis 1.1.20 (via jsDelivr) |
 | Fonts | Anton, Manrope, JetBrains Mono, Caveat (Google Fonts) |
-| Effects | Canvas 2D (particles), requestAnimationFrame spring physics |
- 
-## Project structure
- 
-Adjust the paths below to match your repository.
- 
-```
+| Visual Effects | Canvas 2D particles, `requestAnimationFrame` spring physics |
+
+## Project Structure
+
+```text
 .
-├── index.php               # page markup (index.php if you serve it with PHP)
+├── index.html               # HTML5 markup, sections, and live demo links
 ├── assets/
-│   ├── css/                # styles
+│   ├── css/
+│   │   └── style.css        # Noir theme styles, layout, cards & animations
 │   ├── js/
-│   │   └── main.js         # CONFIG, agent tour, particles, smooth scroll
+│   │   └── index.js         # CONFIG, Swarm Rebuild tour, particles & Lenis
 │   └── img/
-│       └── profile.jpeg    # your photo
+│       └── profile.jpg      # Portrait photo (red duotone blend)
 └── README.md
 ```
- 
-## Getting started
- 
+
+## Getting Started
+
 1. Clone the repository:
- 
+
    ```bash
-   git clone https://github.com/keenanta/noir-portfolio.git
-   cd noir-portfolio
+   git clone https://github.com/Preadtor-OJAS/OJAS.exe.git
+   cd OJAS.exe
    ```
- 
-2. Open `index.php` in a browser, or serve the folder locally:
- 
+
+2. Open `index.html` directly in a browser, or serve the directory locally:
+
    ```bash
-   # any static server works, for example:
+   # Python
+   python -m http.server 8000
+
+   # Node.js
    npx serve .
-   # or
-   python3 -m http.server 8000
    ```
- 
-3. Load order matters. Lenis must be loaded **before** `main.js`:
- 
+
+   Then visit `http://localhost:8000`.
+
+3. Keep Lenis loaded **before** `assets/js/index.js`:
+
    ```html
    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-   <script src="assets/js/index.js"></script>
+   <script src="assets/js/index.js?version=1.4"></script>
    ```
- 
-4. In your CSS, keep `html { scroll-behavior: auto; }`. Lenis and the auto-scroll tour handle smoothness themselves.
- 
-## Customize
- 
-All content lives in the `CONFIG` object at the top of `main.js`:
- 
+
+4. Keep `html { scroll-behavior: auto; }` in CSS so Lenis and the auto-scroll tour control scrolling cleanly.
+
+## Customization
+
+Dynamic content lives in the `CONFIG` object at the top of `assets/js/index.js`:
+
 | Key | What it controls |
 | --- | --- |
-| `name`, `brand`, `initials` | Name block, logo text, logo initials |
-| `role`, `tag` | Role label and availability line |
-| `email` | Contact email, also used by the copy button |
-| `photo` | Path to your photo, for example `assets/img/profile.jpeg`. Leave empty to show a silhouette |
-| `stats` | The three numbers under the intro text |
-| `focus` | The three cards beside the photo |
-| `kpis` | Numbers in the flagship project |
-| `layers` | Tabs and details of the flagship project |
-| `projects` | Cards in the project matrix |
- 
-For best results with the red duotone effect, use a photo with a light or plain background.
- 
-### Animation settings
- 
-These constants sit right below `CONFIG`:
- 
+| `name`, `brand`, `initials` | Hero name block, navbar logo text, and initials badge |
+| `role`, `tag` | Role pill and photo availability tag |
+| `email` | Contact email address (also used by the copy button) |
+| `photo` | Portrait path (`assets/img/profile.jpg`); leave empty for an SVG silhouette |
+| `stats` | Three highlight stats under the hero bio |
+| `focus` | Three focus cards beside the portrait |
+| `kpis` | Three key metrics inside the Splitr flagship showcase |
+| `layers` | Interactive `L1`–`L5` system layer tabs and descriptions |
+| `projects` | Matrix cards with optional live demo URL and button label |
+
+### Animation Settings
+
+Defined directly below `CONFIG` in `assets/js/index.js`:
+
 | Constant | Default | Effect |
 | --- | --- | --- |
 | `STAGGER` | `50` | Delay in ms between cursors starting in the same batch |
-| `HOLD` | `120` | How long a selection box lingers. It does not delay the next block |
-| `HERO_PAUSE` | `3000` | Time in ms to stay on the header before scrolling starts |
-| `SCROLL_SPEED` | `260` | Auto-scroll speed in px per second. Lower is slower |
-| `RESPECT_REDUCED_MOTION` | `true` | Skip the tour for visitors who prefer reduced motion |
- 
-## Notes
- 
-- **Skip and Replay.** The bar at the bottom lets visitors skip the tour or watch it again.
-- **Safety net.** If a browser refuses to scroll programmatically, the tour stops after about two seconds and shows the full page instead of leaving it half built.
-- **Reduced motion on phones.** Android's "Remove animations" and battery saver can turn on reduced motion. In that case the tour is skipped on purpose.
- 
-## Browser support
- 
-Current versions of Chrome, Edge, Firefox and Safari, on desktop and mobile.
- 
+| `HOLD` | `120` | How long each selection box stays visible |
+| `HERO_PAUSE` | `3000` | Time in ms to pause on the hero before auto-scrolling |
+| `SCROLL_SPEED` | `260` | Auto-scroll speed in px/second |
+| `RESPECT_REDUCED_MOTION` | `true` | Skip the intro tour when reduced motion is enabled |
+
+## Browser Support
+
+Current versions of Chrome, Edge, Firefox, and Safari on desktop and mobile.
+
 ## Credits
- 
+
 - [Lenis](https://github.com/darkroomengineering/lenis) by Darkroom Engineering (MIT)
 - Fonts from [Google Fonts](https://fonts.google.com)
- 
+
 ## Contact
 
-- [KVLAR TEAM](https://kvlarteam.site) | Email : [kvlarteam@gmail.com](mailto:kvlarteam@gmail.com)
-- Handryansyah Purba — Web Developer & UI/UX Designer | Email: [handryansyah1@gmail.com](mailto:handryansyah1@gmail.com)
+- **Ojas Sharma** — B.E. CSE Student, Chitkara University | Full-Stack Developer
+- **Email:** [ojaskhnr@gmail.com](mailto:ojaskhnr@gmail.com)
+- **Phone:** [+91-7888764093](tel:+917888764093)
+- **GitHub:** [github.com/Preadtor-OJAS](https://github.com/Preadtor-OJAS)
+- **LinkedIn:** [linkedin.com/in/ojas-sharma-7548a3278](https://www.linkedin.com/in/ojas-sharma-7548a3278)
